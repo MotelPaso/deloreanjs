@@ -7,8 +7,8 @@
   "dependencies": {
     "@uiw/react-codemirror": "^1.0.19",
     "assert": "^2.1.0",
-    "buffer": "^6.0.3",
     "brfs": "^2.0.2",
+    "buffer": "^6.0.3",
     "console-feed": "^3.0.0",
     "intro.js": "^3.0.1",
     "lodash.clonedeep": "^4.5.0",
@@ -16,12 +16,13 @@
     "process": "^0.11.10",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
+    "react-resizable-panels": "^4.12.2",
     "react-scripts": "^5.0.1",
     "simplebar-react": "^2.2.1",
     "stream-browserify": "^3.0.0",
     "unstated": "^2.1.1",
-    "util": "^0.12.5",
-    "unwinder-engine": "0.0.3"
+    "unwinder-engine": "0.0.3",
+    "util": "^0.12.5"
   },
   "engines": {
     "node": ">=20.0.0",
