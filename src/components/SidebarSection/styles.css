@@ -1,7 +1,6 @@
 .sidebar-section-container {
   display: flex;
   flex-direction: column;
-  border-bottom: solid 1px #303338;
   transition-duration: 250ms;
 }
 
@@ -24,6 +23,14 @@
   font-size: 16px;
   color: white;
   padding: 2px;
+  user-select: none;
   -moz-user-select: none;
   -webkit-user-select: none;
+}
+/* TODO: add styling to sections */
+.variables-section {
+}
+.settings-section {
+}
+.state-section {
 }

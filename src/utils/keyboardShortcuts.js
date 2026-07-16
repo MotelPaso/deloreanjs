@@ -1,6 +1,7 @@
 export const attachKeyboardShortcuts = ({ onEnterWatchVariable, onSaveCode }) => {
   const onKeyDown = (e) => {
     if (e.keyCode === 13) {
+      // enter
       const activeElement = document.activeElement;
       if (activeElement && activeElement.classList.contains('watch-variable-input')) {
         e.preventDefault();
@@ -10,6 +11,7 @@ export const attachKeyboardShortcuts = ({ onEnterWatchVariable, onSaveCode }) =>
     }
 
     if (e.keyCode === 83 && (navigator.platform.match('Mac') ? e.metaKey : e.ctrlKey)) {
+      // ctrl + s
       e.preventDefault();
       onSaveCode();
     }

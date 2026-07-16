@@ -2,6 +2,7 @@ import React from 'react';
 import { StateContainer, SegmentedControl, SidebarSection, WatchVariables } from '../';
 import { copyOptions, runtimeOptions } from './constants';
 import './styles.css';
+import { Group, Separator } from 'react-resizable-panels';
 
 export default function Sidebar(props) {
   const { appStore } = props;
@@ -15,7 +16,7 @@ export default function Sidebar(props) {
   };
 
   return (
-    <div className="sidebar-container">
+    <Group orientation="vertical" className="sidebar-container">
       <SidebarSection icon="settings" title="Settings" section="settings-section">
         <SegmentedControl
           onChange={toggleCopyMode}
@@ -30,13 +31,18 @@ export default function Sidebar(props) {
           title="Timepoint creation"
         />
       </SidebarSection>
+
+      <Separator disabled className="separator disabled" />
+
       <SidebarSection icon="visibility" title="Watch variables" section="variables-section">
         <WatchVariables store={appStore} />
       </SidebarSection>
 
+      <Separator className="separator" />
+
       <SidebarSection icon="build" title="State" section="state-section">
         <StateContainer appStore={appStore} />
       </SidebarSection>
-    </div>
+    </Group>
   );
 }

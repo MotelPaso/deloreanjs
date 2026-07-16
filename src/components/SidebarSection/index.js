@@ -1,15 +1,35 @@
-import React, { useState, useCallback } from 'react';
+import React, { useState, useCallback, useEffect } from 'react';
 import SimpleBar from 'simplebar-react';
 import './styles.css';
+import { Panel, usePanelRef } from 'react-resizable-panels';
 
 export default function SidebarSection(props) {
   const { title, icon, section } = props;
   const [hide, setHide] = useState(false);
 
+  const panel = usePanelRef();
   const toggleHide = useCallback(() => setHide(!hide), [hide]);
 
+  useEffect(() => {
+    const handle = panel.current;
+    if (!handle) {
+      return;
+    }
+    if (hide) {
+      handle.collapse();
+    } else {
+      handle.expand();
+    }
+  }, [hide]);
+
   return (
-    <section className={section}>
+    <Panel
+      panelRef={panel}
+      collapsible={true}
+      minSize={section === 'settings-section' ? '209px' : '53px'}
+      maxSize={section === 'settings-section' ? '206px' : undefined}
+      collapsedSize={'53px'}
+      className={section}>
       <div className="sidebar-section-container">
         <div className="flex-row flex-jc" style={{ padding: '1em 1em 0' }}>
           <div className="flex-row">
@@ -27,6 +47,6 @@ export default function SidebarSection(props) {
           <div style={{ padding: '0em 1em 1em' }}>{!hide && props.children}</div>
         </SimpleBar>
       </div>
-    </section>
+    </Panel>
   );
 }
