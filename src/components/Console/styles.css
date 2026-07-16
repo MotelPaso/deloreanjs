@@ -3,7 +3,7 @@
 .consolefeed-container {
   background-color: black;
   margin: 0;
-  overflow: auto;
+  overflow: hidden;
   width: 100%;
 }
 

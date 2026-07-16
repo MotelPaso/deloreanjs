@@ -1,10 +1,11 @@
 import React, { Component, createRef } from 'react';
-import { Layout, Console, TimelineViewer, Header, EditorBar, Sidebar, FAB } from './components';
+import { Console, TimelineViewer, Header, EditorBar, Sidebar, FAB } from './components';
 import SimpleBar from 'simplebar-react';
 import './App.css';
 
 import intro from './introduction';
 import { attachKeyboardShortcuts } from './utils/keyboardShortcuts';
+import { Group, Panel, Separator } from 'react-resizable-panels';
 
 global.delorean = require('./core/delorean.js');
 const runtimeService = require('./core/runtime-service');
@@ -65,15 +66,16 @@ class App extends Component {
 
   render() {
     return (
-      <Layout>
-        <div className="main-page-container">
-          <Header intro={intro} />
-          <div className="playground-container">
-            <Sidebar appStore={this.props.store} />
-            <div className="playground-content-container">
-              <div className="top-panel">
-                <div className="codemirror-container">
-                  <div className="editor-bar-container-fixed">
+      <div className="main-page-container">
+        <Header intro={intro} />
+        <Group className="playground-container">
+          <Sidebar appStore={this.props.store} />
+          <Separator className="separator" />
+          <Panel orientation={'vertical'} className="playground-content-container">
+            <Group orientation="vertical">
+              <Panel defaultSize={'50%'} className="codemirror-container">
+                <Group>
+                  <Panel>
                     <SimpleBar>
                       <EditorBar
                         appStore={this.props.store}
@@ -81,26 +83,28 @@ class App extends Component {
                         stopExecution={this.stopExecution}
                       />
                     </SimpleBar>
-                  </div>
-                  <SimpleBar style={{ maxHeight: '40vh' }}>{this.props.store.getSelectedEditor()}</SimpleBar>
-                </div>
-                <div className="console-container">
-                  <Console ref={this.consoleFeed} />
-                </div>
-              </div>
-              <div className="bottom-panel">
+
+                    <SimpleBar>{this.props.store.getSelectedEditor()}</SimpleBar>
+                  </Panel>
+                  <Panel defaultSize={'50%'} className="console-container">
+                    <Console ref={this.consoleFeed} />
+                  </Panel>
+                </Group>
+              </Panel>
+              <Separator className="separator" />
+              <Panel>
                 <TimelineViewer store={this.props.store} getEndTimes={runtimeService.getEndTimes} />
-              </div>
-            </div>
-            <FAB
-              appStore={this.props.store}
-              executeCode={this.executeCode}
-              stopExecution={this.stopExecution}
-              invokeContinuation={this.invokeContinuation}
-            />
-          </div>
-        </div>
-      </Layout>
+              </Panel>
+            </Group>
+          </Panel>
+        </Group>
+        <FAB
+          appStore={this.props.store}
+          executeCode={this.executeCode}
+          stopExecution={this.stopExecution}
+          invokeContinuation={this.invokeContinuation}
+        />
+      </div>
     );
   }
 }

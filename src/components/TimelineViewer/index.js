@@ -95,7 +95,10 @@ export default function Timeline(props) {
       let enable = false;
       const endTime = toNonNegativeInteger(endTimesList[timelineIdx], 0);
       const lastMs = toNonNegativeInteger(lastMsList[timelineIdx], 0);
-      const maxEndTime = Math.max(0, ...endTimesList.map((value) => toNonNegativeInteger(value, 0)));
+      const maxEndTime = Math.max(
+        0,
+        ...endTimesList.map((value) => toNonNegativeInteger(value, 0)),
+      );
       const timelineLength = maxEndTime + 20;
 
       function isEnable(timepoints, timelineIdx) {
@@ -160,13 +163,7 @@ export default function Timeline(props) {
                 />
               );
             } else if (endTime === index) {
-              return (
-                <Element
-                  key={index}
-                  title="End"
-                  classNames={endClassNames}
-                />
-              );
+              return <Element key={index} title="End" classNames={endClassNames} />;
             } else {
               return <div key={index} className="timeline-empty-space"></div>;
             }
@@ -205,7 +202,10 @@ export default function Timeline(props) {
       <TimepointList store={store} />
       <div className="timeline-viewer">
         {(() => {
-          const maxEndTime = Math.max(0, ...endTimesList.map((value) => toNonNegativeInteger(value, 0)));
+          const maxEndTime = Math.max(
+            0,
+            ...endTimesList.map((value) => toNonNegativeInteger(value, 0)),
+          );
           const timestampsEndTime = maxEndTime + 20;
 
           return Boolean(timelineList.length) ? (

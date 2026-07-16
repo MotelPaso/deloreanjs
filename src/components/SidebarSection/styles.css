@@ -29,8 +29,11 @@
 }
 /* TODO: add styling to sections */
 .variables-section {
+  overflow-x: hidden;
 }
 .settings-section {
+  overflow-x: hidden;
 }
 .state-section {
+  overflow-x: hidden;
 }

@@ -4,6 +4,7 @@
   background-color: #181a1e;
   border: solid #303338;
   border-width: 0px 1px 0px 0px;
+  overflow-x: hidden;
 }
 .separator {
   border: 1px solid #303338;
