@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import DependencyItem from '../DependencyItem';
+import DependencyItem from '../../DependencyItem';
 import './styles.css';
 
 export default function StateContainer(props) {

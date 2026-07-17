@@ -59,8 +59,8 @@ var studentId = "1";
 
 delorean.insertTimepoint("StrategyNotFound");
 
-var evalStrategyId = findStrategy(courseName); //retorna null
+var evalStrategyId = findStrategy(courseName); // Returns null
 var evaluations = getDegrees(courseName, studentId);
 
-var mean = evalStrategies[evalStrategyId](evaluations); //gatilla error
+var mean = evalStrategies[evalStrategyId](evaluations); // Throws an error
 console.log(mean);`;

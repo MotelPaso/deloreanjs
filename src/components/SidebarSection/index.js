@@ -29,6 +29,7 @@ export default function SidebarSection(props) {
       minSize={section === 'settings-section' ? '209px' : '53px'}
       maxSize={section === 'settings-section' ? '206px' : undefined}
       collapsedSize={'53px'}
+      defaultSize={section !== 'settings-section' ? '140px' : '206px'}
       className={section}>
       <div className="sidebar-section-container">
         <div className="flex-row flex-jc" style={{ padding: '1em 1em 0' }}>

@@ -3,7 +3,7 @@ Test 2: Bug in a loop
 
 Watch variables: [sum]
 Timepoint creation: Explicit
-Goal: should show 10 (detect when it sum goes to NaN)
+Goal: should show 10 (detect when 'sum' goes to NaN)
 */
 
 function createMatrix(n, m) {

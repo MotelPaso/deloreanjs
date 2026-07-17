@@ -25,14 +25,14 @@ var studentId = "1";
 
 delorean.insertTimepoint('StrategyNotFound');
 
-var evalStrategyId = findStrategy(courseName); //retorna null
-var evaluations = getDegrees(courseName, studentId); 
+var evalStrategyId = findStrategy(courseName); // Returns null
+var evaluations = getDegrees(courseName, studentId);
 
 console.log('Before breakpoint 1');
 delorean.insertBreakpoint('Breakpoint1');
 console.log('After breakpoint 1');
 
-var mean = evalStrategies[evalStrategyId](evaluations); //gatilla error
+var mean = evalStrategies[evalStrategyId](evaluations); // Throws an error
 show(mean);
 
 console.log('Before breakpoint 2');
