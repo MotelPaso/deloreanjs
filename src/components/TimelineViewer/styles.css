@@ -9,10 +9,11 @@
   display: flex;
   flex-direction: column;
   width: 100%;
-  max-width: 64vw;
   height: 100%;
   background-color: #101114;
   border-top: 1px solid #303338;
+  overflow-x: scroll;
+  scrollbar-width: none;
 }
 
 .timeline-list-container {

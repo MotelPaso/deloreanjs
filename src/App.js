@@ -73,9 +73,9 @@ class App extends Component {
           <Separator className="separator" />
           <Panel orientation={'vertical'} className="playground-content-container">
             <Group orientation="vertical">
-              <Panel defaultSize={'50%'} className="codemirror-container">
+              <Panel defaultSize={'50%'} className="top-panel">
                 <Group>
-                  <Panel>
+                  <Panel minSize={'20vw'} className="codemirror-container">
                     <SimpleBar>
                       <EditorBar
                         appStore={this.props.store}
@@ -84,9 +84,10 @@ class App extends Component {
                       />
                     </SimpleBar>
 
-                    <SimpleBar>{this.props.store.getSelectedEditor()}</SimpleBar>
+                    {this.props.store.getSelectedEditor()}
                   </Panel>
-                  <Panel defaultSize={'50%'} className="console-container">
+                  <Separator className="separator" />
+                  <Panel minSize={'20vw'} defaultSize={'50%'} className="console-container">
                     <Console ref={this.consoleFeed} />
                   </Panel>
                 </Group>
