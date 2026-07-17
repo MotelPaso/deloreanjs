@@ -18,7 +18,7 @@ function StatusBar(props) {
         </div>
         <a
           style={{ textDecoration: 'none' }}
-          href="https://github.com/fruizrob/deloreanjs"
+          href="https://github.com/pragmaticslaboratory/deloreanjs"
           target="_blank"
           rel="noopener noreferrer">
           <div className="flex-row github-button button">

@@ -1,13 +1,14 @@
 import React from 'react';
 import './styles.css';
 import SimpleBar from 'simplebar-react';
+import { Panel } from 'react-resizable-panels';
 
 export default function TimepointList(props) {
   const { selectCurrentTimepoint, state } = props.store;
   const { snapshots, selectedTimePoint } = state;
 
   return (
-    <div className="timepoint-list-container">
+    <Panel defaultSize={'20%'} className="timepoint-list-container">
       <div style={{ display: 'flex', margin: '1em' }}>
         <span className="material-icons timeline-icon">timeline</span>
         <h5 className="timepoint-list-title">Timepoints</h5>
@@ -32,6 +33,6 @@ export default function TimepointList(props) {
           })}
         </div>
       </SimpleBar>
-    </div>
+    </Panel>
   );
 }

@@ -33,7 +33,7 @@ export default {
 
       let copy = 'ldDeepCopy';
       if (
-        document.getElementsByClassName('swtich-options selected-switch')[0].innerHTML ==
+        document.getElementsByClassName('switch-options selected-switch')[0].innerHTML ==
         'Shallow Copy'
       )
         copy = shallowCopy;

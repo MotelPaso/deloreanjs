@@ -29,25 +29,22 @@ export default function SidebarSection(props) {
       minSize={section === 'settings-section' ? '209px' : '53px'}
       maxSize={section === 'settings-section' ? '206px' : undefined}
       collapsedSize={'53px'}
-      defaultSize={section !== 'settings-section' ? '140px' : '206px'}
+      defaultSize={section === 'settings-section' ? '206px' : '100px'}
       className={section}>
-      <div className="sidebar-section-container">
-        <div className="flex-row flex-jc" style={{ padding: '1em 1em 0' }}>
-          <div className="flex-row">
-            <span className="material-icons sidebar-section-icon">{icon}</span>
-            <h5 className="sidebar-section-title">{title}</h5>
-          </div>
-          <span
-            className="material-icons sidebar-expand-button button"
-            onClick={toggleHide}
-            style={{ transform: hide ? 'rotate(180deg)' : 'none' }}>
-            expand_less
-          </span>
+      <div className="flex-row flex-jc" style={{ padding: '1em 1em 0' }}>
+        <div className="flex-row">
+          <span className="material-icons sidebar-section-icon">{icon}</span>
+          <h5 className="sidebar-section-title">{title}</h5>
         </div>
-        <SimpleBar style={{ maxHeight: '15em' }}>
-          <div style={{ padding: '0em 1em 1em' }}>{!hide && props.children}</div>
-        </SimpleBar>
+        <span
+          className="material-icons sidebar-expand-button button"
+          onClick={toggleHide}
+          style={{ transform: hide ? 'rotate(180deg)' : 'none' }}>
+          expand_less
+        </span>
       </div>
+
+      <div style={{ padding: '0em 1em 1em' }}>{!hide && props.children}</div>
     </Panel>
   );
 }

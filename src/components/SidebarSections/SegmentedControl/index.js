@@ -33,24 +33,33 @@ export default function SegmentedControl(props) {
     <div>
       <h3 className="segmented-control-title">{title}</h3>
       <div className="segmented-control-container">
-        <div className="segmented-control-option-container" onClick={() => setValue(first)}>
+        <div
+          className="segmented-control-option-container"
+          onClick={() => setValue(first)}
+          style={{
+            backgroundColor: translateValue === '0%' ? 'var(--selected)' : undefined,
+          }}>
           <span
             className={`segmented-control-option-text ${
-              translateValue === '0%' && 'swtich-options selected-switch'
+              translateValue === '0%' && 'switch-options selected-switch'
             }`}>
             {first.label}
           </span>
         </div>
-        <div className="segmented-control-option-container" onClick={() => setValue(second)}>
+        <div
+          className="segmented-control-option-container"
+          onClick={() => setValue(second)}
+          style={{
+            backgroundColor: translateValue === '100%' ? 'var(--selected)' : undefined,
+          }}>
           <span
             className={`segmented-control-option-text ${
-              translateValue === '100%' && 'swtich-options selected-switch'
+              translateValue === '100%' && 'switch-options selected-switch'
             }`}>
             {second.label}
           </span>
         </div>
       </div>
-      <span className="segmented-control-selected" style={styles} />
     </div>
   );
 }

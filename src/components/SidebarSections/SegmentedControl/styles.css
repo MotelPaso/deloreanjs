@@ -24,6 +24,9 @@
   justify-content: center;
   align-items: center;
   flex: 1;
+  --selected: #23252d;
+  border-radius: 12px;
+  transition: background-color 300ms ease;
 }
 
 .segmented-control-option-text {
@@ -31,20 +34,6 @@
   font-family: 'Inter', sans-serif;
   font-weight: 500;
   color: white;
-  z-index: 5;
   user-select: none;
   cursor: pointer;
-}
-
-.segmented-control-selected {
-  height: 28px;
-  width: 50%;
-  cursor: pointer;
-  background-color: #23252d;
-  border-radius: 6px;
-  display: block;
-  position: relative;
-  z-index: 2;
-  margin-top: -30px;
-  transition-duration: 250ms;
 }

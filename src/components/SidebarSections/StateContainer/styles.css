@@ -10,7 +10,8 @@
 }
 
 .state-values-container {
-  max-height: 500px;
+  overflow-x: hidden;
+  overflow-y: scroll;
 }
 
 .state-subtitle {

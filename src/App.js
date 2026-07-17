@@ -93,9 +93,7 @@ class App extends Component {
                 </Group>
               </Panel>
               <Separator className="separator" />
-              <Panel>
-                <TimelineViewer store={this.props.store} getEndTimes={runtimeService.getEndTimes} />
-              </Panel>
+              <TimelineViewer store={this.props.store} getEndTimes={runtimeService.getEndTimes} />
             </Group>
           </Panel>
         </Group>

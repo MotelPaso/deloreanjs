@@ -7,6 +7,7 @@ import Timestamps from './Timestamps';
 import Element from './Element';
 import Line from './Line';
 import './styles.css';
+import { Group, Panel } from 'react-resizable-panels';
 
 const toFiniteNumber = (value, fallback = 0) => {
   const parsed = Number(value);
@@ -198,30 +199,32 @@ export default function Timeline(props) {
   );
 
   return (
-    <section className="timeline-viewer-container">
-      <TimepointList store={store} />
-      <div className="timeline-viewer">
-        {(() => {
-          const maxEndTime = Math.max(
-            0,
-            ...endTimesList.map((value) => toNonNegativeInteger(value, 0)),
-          );
-          const timestampsEndTime = maxEndTime + 20;
+    <Panel defaultSize={'40%'} className="botton-panel">
+      <Group>
+        <TimepointList store={store} />
+        <Panel className="timeline-viewer">
+          {(() => {
+            const maxEndTime = Math.max(
+              0,
+              ...endTimesList.map((value) => toNonNegativeInteger(value, 0)),
+            );
+            const timestampsEndTime = maxEndTime + 20;
 
-          return Boolean(timelineList.length) ? (
-            <div className="timeline-list-container">
-              <SimpleBar style={{ height: '100%' }}>
-                <Timestamps endTime={timestampsEndTime} />
-                {timelineList.map(renderTimeline)}
-              </SimpleBar>
-            </div>
-          ) : (
-            <div className="timeline-viewer-without-timelines">
-              <span>Run the code to start tracking timepoints</span>
-            </div>
-          );
-        })()}
-      </div>
-    </section>
+            return Boolean(timelineList.length) ? (
+              <div className="timeline-list-container">
+                <SimpleBar style={{ height: '100%' }}>
+                  <Timestamps endTime={timestampsEndTime} />
+                  {timelineList.map(renderTimeline)}
+                </SimpleBar>
+              </div>
+            ) : (
+              <div className="timeline-viewer-without-timelines">
+                <span>Run the code to start tracking timepoints</span>
+              </div>
+            );
+          })()}
+        </Panel>
+      </Group>
+    </Panel>
   );
 }
